@@ -1,0 +1,5 @@
+{
+    "API_KEY": "something",
+    "DB_CONNECTION_STRING": "postgres://postgres:1234@localhost:5432/react",
+    "PORT" : 3000
+}

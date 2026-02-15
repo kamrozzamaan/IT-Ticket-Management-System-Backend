@@ -1,0 +1,205 @@
+swagger: "2.0"
+info:
+  title: IT Ticket Management
+  description: IT Ticket Management develop in server side
+  version: 1.0
+  contact:
+    email: kamrozzamaan@gmail.com
+  servers:
+    - url: http://localhost:3000
+      description: This is my local server
+
+securityDefinitions:
+  BearerAuth:
+    type: apiKey
+    scheme: bearer
+    name: Authorization
+
+paths:
+  /employees/{employeeId}/tickets:
+    get:
+      summary: "Get all tickets for a specific employee"
+      description: "Retrieve all the tickets created by a specific employee"
+      tags:
+        - Tickets
+      parameters:
+        - name: "employeeId"
+          in: "path"
+          required: true
+          type: "integer"
+          description: "Employee ID"
+      security:
+        - BearerAuth: []
+      responses:
+        200:
+          description: "Successful operation"
+        401:
+          description: "Unauthorized"
+        404:
+          description: "Employee not found"
+    post:
+      summary: "Create a new ticket for a specific employee"
+      description: "Create a new ticket for a specific employee"
+      tags:
+        - Tickets
+      consumes:
+        - multipart/form-data
+      parameters:
+        - name: "employeeId"
+          in: "path"
+          required: true
+          type: "integer"
+          description: "Employee ID"
+        - name: "title"
+          in: "formData"
+          type: "string"
+          required: true
+          description: "Ticket title"
+        - name: "description"
+          in: "formData"
+          type: "string"
+          required: true
+          description: "Ticket description"
+        - name: "priority"
+          in: "formData"
+          type: "string"
+          required: true
+          description: "Ticket priority"
+        - name: "image"
+          in: "formData"
+          type: "file"
+          required: true
+          description: "Ticket image file"
+      security:
+        - BearerAuth: []
+      responses:
+        200:
+          description: "Ticket successfully created"
+        401:
+          description: "Unauthorized"
+        404:
+          description: "Employee not found"
+  
+  /employees/{employeeId}/tickets/{ticketId}:
+    get:
+      summary: "Get a single ticket for a specific employee"
+      description: "Retrieve a ticket created by a specific employee"
+      tags:
+        - Tickets
+      parameters:
+        - name: "employeeId"
+          in: "path"
+          required: true
+          type: "integer"
+          description: "Employee ID"
+        - name: "ticketId"
+          in: "path"
+          required: true
+          type: "integer"
+          description: "Ticket ID"
+      security:
+        - BearerAuth: []
+      responses:
+        200:
+          description: "Successful operation"
+        401:
+          description: "Unauthorized"
+        404:
+          description: "Employee or ticket not found"
+
+    delete:
+      summary: "Delete a single ticket for a specific employee"
+      description: "Delete a ticket created by a specific employee"
+      tags:
+        - Tickets
+      parameters:
+        - name: "employeeId"
+          in: "path"
+          required: true
+          type: "integer"
+          description: "Employee ID"
+        - name: "ticketId"
+          in: "path"
+          required: true
+          type: "integer"
+          description: "Ticket ID"
+      security:
+        - BearerAuth: []
+      responses:
+        200:
+          description: "Ticket {ticketId} deleted succefully"
+        401:
+          description: "Unauthorized"
+        404:
+          description: "Employee or ticket not found"
+ 
+  /register:
+    post:
+      summary: Register a new employee
+      description: Employee data to be registered
+      tags:
+        - Authentication
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: Input Field
+          description: Employee Registration
+          required: true
+          schema:
+            type: object
+            properties:
+              name:
+                type: String
+                description: Employee name
+              email:
+                type: string
+                description: Employee email
+              password:
+                type: string
+                description: Employee password
+              isAdmin:
+                type: string
+                description: Check Admin Or Employee
+
+      responses:
+        '201':
+          description: "Registration successful"
+        '409':
+          description: "User Already Exist"
+        '404':
+          description: "Invalid Input"
+  /login:
+    post:
+      summary: Employee Login
+      description: Authenticate employee and return access token
+      tags:
+        - Authentication
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: credentials
+          description: Employee credentials to login
+          required: true
+          schema:
+            type: object
+            properties:
+              email:
+                type: string
+                description: Employee email
+              password:
+                type: string
+                description: Employee password
+      responses:
+        '200':
+          description: "Success"
+        '400':
+          description: "Bad Request"
+        '404':
+          description: "Employee not found"
+    
